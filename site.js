@@ -145,23 +145,30 @@
     const key = 'demo-count:' + stats.dataset.releases + '/' + archive;
     const label = $('#download-count');
     const source = stats.title;
+    const pollEvery = 120000;
+    let lastTotal;
     // Reserve the row while GitHub responds so neither action button moves under the pointer.
     stats.setAttribute('aria-busy', 'true');
     stats.hidden = false;
     const show = (total, stale = false) => {
+      lastTotal = total;
       const form = new Intl.PluralRules('ru').select(total);
       const word = {one:'скачивание', few:'скачивания', many:'скачиваний'}[form];
-      label.textContent = total.toLocaleString('ru-RU') + (stale ? '+' : '') + ' ' + word;
-      stats.title = stale ? 'Последние доступные данные. ' + source : source;
+      const text = total.toLocaleString('ru-RU') + (stale ? '+' : '') + ' ' + word;
+      // Avoid announcing the same number again to screen readers on every poll.
+      if (label.textContent !== text) label.textContent = text;
+      const checkedAt = new Date().toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
+      stats.title = stale ? 'Последние доступные данные. ' + source
+        : source + '. Проверено в ' + checkedAt + '. Автообновление раз в 2 минуты.';
       stats.hidden = false;
       stats.removeAttribute('aria-busy');
     };
     let active = false;
-    let checked = 0;
+    let nextAllowed = 0;
     async function refreshDownloads() {
-      if (active || document.hidden || Date.now() - checked < 60000) return;
+      if (active || document.hidden || Date.now() < nextAllowed) return;
       active = true;
-      checked = Date.now();
+      nextAllowed = Date.now() + 60000;
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 9000);
       try {
@@ -171,8 +178,14 @@
         for (let page = 1; ; page++) {
           if (page > 1) url.searchParams.set('page', String(page));
           const response = await fetch(url, {
-            signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer', redirect:'error'
+            signal:controller.signal, credentials:'omit', cache:'no-store', referrerPolicy:'no-referrer', redirect:'error'
           });
+          if (response.status === 403 || response.status === 429) {
+            const retry = Number(response.headers.get('Retry-After')) || 0;
+            const reset = response.headers.get('X-RateLimit-Remaining') === '0'
+              ? Number(response.headers.get('X-RateLimit-Reset')) || 0 : 0;
+            nextAllowed = Math.max(Date.now() + Math.max(pollEvery, retry * 1000), reset * 1000);
+          }
           if (!response.ok) throw new Error('Release statistics unavailable');
           const releases = await response.json();
           for (const release of releases) {
@@ -191,18 +204,31 @@
         try { localStorage.setItem(key, String(total)); } catch { /* Storage is optional. */ }
       } catch {
         // A missing response is not a zero. Keep a verified lower bound if one is available.
-        try {
-          const saved = Number(localStorage.getItem(key));
-          if (Number.isSafeInteger(saved) && saved > 0) show(saved, true);
-        } catch { /* Storage is optional. */ }
-        if (!label.textContent) stats.hidden = true;
+        if (lastTotal === undefined) {
+          try {
+            const saved = localStorage.getItem(key);
+            if (saved !== null && /^\d+$/.test(saved) && Number.isSafeInteger(Number(saved))) lastTotal = Number(saved);
+          } catch { /* Storage is optional. */ }
+        }
+        if (lastTotal !== undefined) show(lastTotal, true);
+        else stats.hidden = true;
       } finally {
         clearTimeout(timeout);
         active = false;
       }
     }
-    refreshDownloads();
-    document.addEventListener('visibilitychange', refreshDownloads);
+    // Only poll while visible. Returning from the back/forward cache must not add another timer.
+    let polling;
+    function syncDownloads() {
+      clearInterval(polling);
+      if (document.hidden) return;
+      refreshDownloads();
+      polling = setInterval(refreshDownloads, pollEvery);
+    }
+    syncDownloads();
+    document.addEventListener('visibilitychange', syncDownloads);
+    window.addEventListener('pageshow', event => { if (event.persisted) syncDownloads(); });
+    window.addEventListener('online', refreshDownloads);
     // Recheck with GitHub after a download, never increment locally on click.
     let recheck;
     download.addEventListener('click', () => {
