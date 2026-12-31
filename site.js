@@ -136,68 +136,209 @@
       }
     });
   }
-  // Visitors always review and confirm the draft on GitHub themselves.
+  // Anonymous guestbook. Only plain text is rendered and no site credentials are sent.
   const form = $('#review-form');
   const message = $('#message');
+  const nickname = $('#nickname');
   const status = $('#status');
+  const send = $('.send', form);
+  const copy = $('#copy-review');
+  const online = ['http:', 'https:'].includes(location.protocol);
+  const feed = $('#feed');
+  const feedStatus = $('#feed-status');
+  const moreButton = $('#more-feed');
+  const reload = $('#refresh-feed');
   const types = {
     review: ['Отзыв', 'Впечатления от игры', 'На что вы потратили первый день в игре?'],
     bug: ['Ошибка', 'Что пошло не так?', 'Что вы делали, чего ожидали и что произошло? Укажите версию Windows и видеокарту, если знаете.'],
     idea: ['Идея', 'Что хочется добавить?', 'Что изменило бы ваш день в Соснах?']
   };
-  const chosen = () => types[form.elements.namedItem('type').value] || types.review;
+  const errors = {
+    invalid: 'Напишите от 2 до 500 знаков. Добавьте хотя бы одну букву или цифру, используйте не больше 14 строк.',
+    nickname: 'Выберите другой ник или оставьте поле пустым. Подойдут буквы, цифры, пробелы, точка, дефис и подчёркивание.',
+    abuse: 'Пожалуйста, уберите мат и оскорбления из текста или ника. Критика игры приветствуется.',
+    private: 'Уберите ссылки и контакты из текста и ника. Комментарии открыты для всех.',
+    spam: 'Уберите рекламу, разметку и длинные повторы.',
+    rate: 'Слишком частая отправка. Подождите хотя бы 30 секунд. За час можно оставить до шести комментариев.',
+    duplicate: 'Такой комментарий уже отправлен за последние сутки. Повторно отправлять его не нужно.',
+    origin: 'Откройте сайт игры и попробуйте ещё раз.',
+    later: 'Подтверждение не получено. Проверьте ленту или попробуйте ещё раз. Текст остался в форме.'
+  };
+  const setNote = (el, text, kind = '') => {
+    el.dataset.kind = kind;
+    el.textContent = text;
+  };
+  const kind = () => form.elements.namedItem('type').value;
   const syncForm = () => {
-    const [, label, hint] = chosen();
+    const [, label, hint] = types[kind()] || types.review;
     $('#message-label').textContent = label;
     message.placeholder = hint;
     message.setCustomValidity('');
     $('#counter').textContent = message.value.length + ' / ' + message.maxLength;
-    status.textContent = '';
+    setNote(status, '');
   };
-  form.hidden = false;
+  let localKey;
+  function visitor() {
+    if (localKey) return localKey;
+    // The random key stays in this tab, solely to throttle repeated submissions.
+    const key = 'sosny-guest-v1';
+    try { localKey = sessionStorage.getItem(key); } catch { /* Optional storage */ }
+    if (!/^[a-f0-9]{32}$/.test(localKey || '')) {
+      const bytes = crypto.getRandomValues(new Uint8Array(16));
+      localKey = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+      try { sessionStorage.setItem(key, localKey); } catch { /* Use the in-memory key */ }
+    }
+    return localKey;
+  }
+  async function request(cursor, data) {
+    const url = new URL(form.dataset.api);
+    if (cursor) url.searchParams.set('before', String(cursor));
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch(url, {
+        credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer',
+        signal: controller.signal, redirect: 'error',
+        ...(data ? {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(data)} : {})
+      });
+      const value = await response.json();
+      if (!response.ok) throw new Error(value.error || 'later');
+      return value;
+    } finally { clearTimeout(timeout); }
+  }
+  const dates = new Intl.DateTimeFormat('ru-RU', {day:'numeric', month:'short', year:'numeric'});
+  function renderComment(row) {
+    const item = document.createElement('li');
+    const meta = document.createElement('div');
+    meta.className = 'comment-meta';
+    const name = document.createElement('bdi');
+    name.textContent = row.name || 'Аноним';
+    const label = document.createElement('span');
+    const category = Object.hasOwn(types, row.kind) ? row.kind : 'review';
+    label.className = category;
+    label.textContent = types[category][0];
+    const date = document.createElement('time');
+    const when = new Date(row.created);
+    date.dateTime = when.toISOString();
+    date.textContent = dates.format(when);
+    meta.append(name, label, date);
+    const text = document.createElement('p');
+    text.dir = 'auto';
+    text.textContent = row.message;
+    item.append(meta, text);
+    return item;
+  }
+  let cursor = null, sequence = 0;
+  async function fetchFeed(more = false) {
+    if (!online) return;
+    const ticket = ++sequence;
+    const page = more ? cursor : null;
+    moreButton.disabled = reload.disabled = true;
+    feed.setAttribute('aria-busy', 'true');
+    setNote(feedStatus, feed.childElementCount ? '' : 'Загружаем комментарии…');
+    try {
+      const result = await request(page);
+      if (ticket !== sequence) return;
+      if (!Array.isArray(result.items)) throw new Error();
+      const nodes = result.items.map(renderComment);
+      if (page) feed.append(...nodes);
+      else feed.replaceChildren(...nodes);
+      cursor = Number.isSafeInteger(result.more) ? result.more : null;
+      moreButton.hidden = cursor === null;
+      setNote(feedStatus, feed.childElementCount ? '' : 'Здесь пока тихо. Каким был ваш первый день в Соснах?');
+      if (page && nodes.length) {
+        nodes[0].tabIndex = -1;
+        nodes[0].focus({preventScroll: true});
+        nodes[0].scrollIntoView({behavior: motion(), block: 'nearest'});
+      }
+    } catch {
+      if (ticket === sequence) setNote(feedStatus, 'Не удалось загрузить комментарии. Нажмите «Обновить», чтобы попробовать снова.', 'error');
+    } finally {
+      if (ticket === sequence) {
+        feed.removeAttribute('aria-busy');
+        moreButton.disabled = reload.disabled = false;
+      }
+    }
+  }
   form.addEventListener('input', syncForm);
-  window.addEventListener('pageshow', syncForm);
-  syncForm();
+  window.addEventListener('pageshow', event => { if (event.persisted) { syncForm(); fetchFeed(); } });
   $('[data-bug]').addEventListener('click', () => {
+    if (send.disabled) return;
     $('input[value="bug"]', form).checked = true;
     syncForm();
-    message.focus({ preventScroll: true });
+    message.focus({preventScroll:true});
   });
-  $('#copy-review').addEventListener('click', async () => {
+  copy.addEventListener('click', async () => {
     if (!message.value.trim()) { message.focus(); return; }
     try {
       await navigator.clipboard.writeText(message.value);
-      status.textContent = 'Текст скопирован.';
+      setNote(status, 'Текст скопирован.');
     } catch {
       message.focus();
       message.select();
-      status.textContent = 'Текст выделен. Выберите «Копировать» или нажмите Ctrl+C.';
+      setNote(status, 'Текст выделен. Выберите «Копировать» или нажмите Ctrl+C.');
     }
   });
-  form.addEventListener('submit', ev => {
+  form.addEventListener('submit', async ev => {
     ev.preventDefault();
+    if (!online || send.disabled) return;
     const text = message.value.trim();
-    if (!text) {
+    if (text.length < 2 || !/[\p{L}\p{N}]/u.test(text)) {
       message.setCustomValidity('Напишите пару слов об игре.');
       message.reportValidity();
       return;
     }
-    const page = new URL(form.action);
-    if (page.origin !== 'https://github.com') {
-      status.textContent = 'Предпросмотр. Отправка появится после публикации сайта. Текст можно скопировать.';
-      return;
+    const category = kind();
+    const fields = [send, copy, message, nickname, $('.type-picker', form)];
+    fields.forEach(x => x.disabled = true);
+    $('span', send).textContent = 'Отправляем…';
+    setNote(status, '');
+    try {
+      const result = await request(null, {kind: category, name: nickname.value.trim(), message:text,
+        website:$('#website').value, visitor:visitor()});
+      if (result.ok !== true || !['review', 'public'].includes(result.state)) throw new Error('later');
+      message.value = '';
+      syncForm();
+      if (result.state === 'public') {
+        setNote(status, 'Спасибо! Комментарий опубликован. ');
+        const link = document.createElement('a');
+        link.href = '#comments';
+        link.textContent = 'Перейти к комментариям';
+        status.append(link);
+        fetchFeed();
+      } else {
+        setNote(status, 'Спасибо! Сообщение отправлено автору на проверку. Оно появится в ленте после одобрения.');
+      }
+    } catch (err) {
+      setNote(status, Object.hasOwn(errors, err.message) ? errors[err.message] : errors.later, 'error');
+    } finally {
+      fields.forEach(x => x.disabled = false);
+      $('span', send).textContent = 'Оставить комментарий';
     }
-    const firstLine = text.split(/\r?\n/)[0].replace(/\s+/g,' ');
-    const chars = Array.from(firstLine);
-    const heading = chars.slice(0, 60).join('') + (chars.length > 60 ? '…' : '');
-    page.searchParams.set('title', chosen()[0] + ' · ' + heading);
-    page.searchParams.set('body', 'PC Life — Сосны · Демо 0.68.0\n\n' + text);
-    const link = document.createElement('a');
-    link.href = page.href;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.textContent = 'Открыть черновик на GitHub';
-    status.replaceChildren(link, document.createTextNode('. Подтвердите публикацию там. Если после входа поле пустое, вернитесь сюда и скопируйте текст.'));
-    link.click();
   });
+  syncForm();
+  form.hidden = false;
+  if (online) {
+    reload.hidden = false;
+    reload.addEventListener('click', () => fetchFeed());
+    moreButton.addEventListener('click', () => fetchFeed(true));
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(records => {
+        if (records.some(item => item.isIntersecting)) {
+          observer.disconnect();
+          fetchFeed();
+        }
+      }, {rootMargin:'700px'});
+      observer.observe($('#review'));
+    } else fetchFeed();
+  } else {
+    send.hidden = true;
+    const site = canonical ? canonical.href : 'https://romanmoiss-hue.github.io/pc-life-sosny/';
+    const open = document.createElement('a');
+    open.href = site + '#review';
+    open.className = 'button send';
+    open.textContent = 'Написать на сайте игры';
+    $('.submit-row', form).prepend(open);
+    setNote(feedStatus, 'Откройте сайт игры, чтобы прочитать комментарии и оставить свой.');
+  }
 })();
