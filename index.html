@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1b29">
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; media-src 'self'; script-src 'self'; connect-src https://sosny-reviews-ru.goofypetunia1024.chatgpt.site; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; media-src 'self'; script-src 'self'; connect-src https://sosny-reviews-ru.goofypetunia1024.chatgpt.site https://api.github.com/repos/romanmoiss-hue/pc-life-sosny/releases; form-action 'none'; object-src 'none'; base-uri 'none'">
   <title>PC Life — Сосны · Скачать бесплатную демоверсию для Windows</title>
   <meta name="description" content="Симулятор жизни в деревне от первого лица. Соберите ПК, ведите стримы, проявите дедову плёнку и отправляйтесь на озеро. Демо для Windows на русском языке без таймера.">
   <meta property="og:locale" content="ru_RU">
@@ -24,8 +24,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="room.png" as="image">
-  <link rel="stylesheet" href="site.css?v=2">
-  <script defer src="site.js?v=2"></script>
+  <link rel="stylesheet" href="site.css?v=3">
+  <script defer src="site.js?v=3"></script>
 </head>
 <body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -74,7 +74,13 @@
           <a class="button primary download" href="https://github.com/romanmoiss-hue/pc-life-sosny/releases/download/v0.68.0/PC_life-Demo-Win64.zip" aria-describedby="download-info"><svg aria-hidden="true"><use href="#win"/></svg>Скачать демо</a>
           <a class="button secondary watch" href="trailer.mp4"><svg aria-hidden="true"><use href="#play"/></svg>Смотреть трейлер</a>
         </div>
-        <div class="spec" id="download-info">Бесплатно <span>Windows x64</span><span>587 МБ</span><span>v0.68.0</span></div>
+        <div class="spec" id="download-info">
+          <div class="build-info">Бесплатно <span>Windows x64</span><span>587 МБ</span><span>v0.68.0</span></div>
+          <div class="downloads" data-releases="https://api.github.com/repos/romanmoiss-hue/pc-life-sosny/releases" title="Скачивания всех версий демо на GitHub, включая повторные" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+            <span id="download-count" role="status"></span>
+          </div>
+        </div>
         <button type="button" class="share text-button" hidden><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Скопировать ссылку для ПК</span></button>
       </div>
     </div>

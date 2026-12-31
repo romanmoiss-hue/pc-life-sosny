@@ -58,8 +58,12 @@ h1 img{width:100%}
 .primary:active{box-shadow:0 1px 0 #af672d}
 .secondary{background:#1229389c;color:var(--text);border-color:#6b8190}
 .secondary svg{width:1.13em;height:1.13em;color:var(--mint)}
-.spec{margin-top:22px;gap:0;flex-wrap:wrap;font-size:.925rem;color:#bed0d7;line-height:1.8}
-.spec span::before{content:"·";font-weight:800;color:#80a3b1;margin:0 10px}
+.spec{margin-top:22px;gap:7px 18px;flex-wrap:wrap;font-size:.925rem;color:#bed0d7;line-height:1.8}
+.build-info{display:flex;align-items:center;flex-wrap:wrap;justify-content:inherit}
+.build-info span::before{content:"·";font-weight:800;color:#80a3b1;margin:0 7px}
+.downloads{display:inline-flex;align-items:center;justify-content:inherit;gap:.45em;min-width:9em;min-height:1.8em;color:var(--mint);font-size:.95rem;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.downloads[aria-busy]{visibility:hidden}
+.downloads svg{width:1.1em;height:1.1em;stroke-width:2}
 .text-button,.text-link{gap:.54rem;color:var(--mint);font-size:1rem;font-weight:580;width:fit-content}
 .share{display:none;margin-top:14px}
 .lamps,.monitor,.steam,.ginger{position:absolute;z-index:1}
@@ -205,7 +209,7 @@ dialog::backdrop{background:#020a13f2}
   .hero-actions{gap:10px}
   .hero-actions .button{font-size:.96rem;padding:11px 12px;min-height:50px;gap:7px}
   .spec{font-size:.875rem;margin-top:17px}
-  .spec span::before{margin-inline:8px}
+  .build-info span::before{margin-inline:8px}
   .brand{gap:.47rem}
   .brand img:first-child{width:3.3rem}
   .brand img+img{width:5.7rem}
@@ -279,7 +283,7 @@ dialog::backdrop{background:#020a13f2}
   .hero-actions{max-width:360px;gap:13px}
   .hero-actions .button{flex:1 1 100%;min-height:49px}
   .spec{font-size:clamp(.758rem,3.54vw,.88rem);white-space:nowrap;margin-top:15px}
-  .spec span::before{margin-inline:6px}
+  .build-info span::before{margin-inline:6px}
   .share{font-size:.9rem;margin-top:10px;min-height:38px}
   .timeline p{padding-left:0}
   .sent,#privacy{font-size:.875rem}
@@ -302,7 +306,7 @@ dialog::backdrop{background:#020a13f2}
   .brand img+img{width:65px}
   .feedback-link{font-size:.81rem;padding:7px 8px}
   .gallery-controls .round{width:35px;height:35px}
-  .spec span::before{margin-inline:4px}
+  .build-info span::before{margin-inline:4px}
   .ginger span{left:100%}
 }
 @media (prefers-reduced-motion:reduce){

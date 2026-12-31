@@ -136,6 +136,80 @@
       }
     });
   }
+  // Count the game ZIP across public releases. The download link always works independently.
+  const online = ['http:', 'https:'].includes(location.protocol);
+  const stats = $('.downloads[data-releases]');
+  const download = $('a.download');
+  if (online && stats && download) {
+    const archive = decodeURIComponent(new URL(download.href).pathname.split('/').pop());
+    const key = 'demo-count:' + stats.dataset.releases + '/' + archive;
+    const label = $('#download-count');
+    const source = stats.title;
+    // Reserve the row while GitHub responds so neither action button moves under the pointer.
+    stats.setAttribute('aria-busy', 'true');
+    stats.hidden = false;
+    const show = (total, stale = false) => {
+      const form = new Intl.PluralRules('ru').select(total);
+      const word = {one:'скачивание', few:'скачивания', many:'скачиваний'}[form];
+      label.textContent = total.toLocaleString('ru-RU') + (stale ? '+' : '') + ' ' + word;
+      stats.title = stale ? 'Последние доступные данные. ' + source : source;
+      stats.hidden = false;
+      stats.removeAttribute('aria-busy');
+    };
+    let active = false;
+    let checked = 0;
+    async function refreshDownloads() {
+      if (active || document.hidden || Date.now() - checked < 60000) return;
+      active = true;
+      checked = Date.now();
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 9000);
+      try {
+        const totals = new Map();
+        const url = new URL(stats.dataset.releases);
+        url.searchParams.set('per_page', '100');
+        for (let page = 1; ; page++) {
+          if (page > 1) url.searchParams.set('page', String(page));
+          const response = await fetch(url, {
+            signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer', redirect:'error'
+          });
+          if (!response.ok) throw new Error('Release statistics unavailable');
+          const releases = await response.json();
+          for (const release of releases) {
+            if (release.draft) continue;
+            for (const asset of release.assets) {
+              if (asset.name !== archive || asset.state !== 'uploaded') continue;
+              if (!Number.isSafeInteger(asset.id) || !Number.isSafeInteger(asset.download_count) || asset.download_count < 0) throw new Error('Invalid count');
+              totals.set(asset.id, asset.download_count);
+            }
+          }
+          if (releases.length < 100) break;
+        }
+        if (!totals.size) throw new Error('Missing demo archive');
+        const total = [...totals.values()].reduce((sum, n) => sum + n, 0);
+        show(total);
+        try { localStorage.setItem(key, String(total)); } catch { /* Storage is optional. */ }
+      } catch {
+        // A missing response is not a zero. Keep a verified lower bound if one is available.
+        try {
+          const saved = Number(localStorage.getItem(key));
+          if (Number.isSafeInteger(saved) && saved > 0) show(saved, true);
+        } catch { /* Storage is optional. */ }
+        if (!label.textContent) stats.hidden = true;
+      } finally {
+        clearTimeout(timeout);
+        active = false;
+      }
+    }
+    refreshDownloads();
+    document.addEventListener('visibilitychange', refreshDownloads);
+    // Recheck with GitHub after a download, never increment locally on click.
+    let recheck;
+    download.addEventListener('click', () => {
+      clearTimeout(recheck);
+      recheck = setTimeout(refreshDownloads, 65000);
+    });
+  }
   // Anonymous guestbook. Only plain text is rendered and no site credentials are sent.
   const form = $('#review-form');
   const message = $('#message');
@@ -143,7 +217,6 @@
   const status = $('#status');
   const send = $('.send', form);
   const copy = $('#copy-review');
-  const online = ['http:', 'https:'].includes(location.protocol);
   const feed = $('#feed');
   const feedStatus = $('#feed-status');
   const moreButton = $('#more-feed');
