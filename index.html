@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1b29">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; media-src 'self'; script-src 'self'; connect-src 'none'; form-action https://github.com; object-src 'none'; base-uri 'none'">
+  <title>PC Life — Сосны · Скачать бесплатную демоверсию для Windows</title>
+  <meta name="description" content="Симулятор жизни в деревне от первого лица. Соберите ПК, ведите стримы, проявите дедову плёнку и отправляйтесь на озеро. Демо для Windows на русском языке без таймера.">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PC Life — Сосны">
+  <meta property="og:title" content="PC Life — Сосны · Бесплатная демоверсия">
+  <meta property="og:description" content="Вам достался дедов дом у озера. Соберите первый компьютер и выйдите в эфир, пока рыжий кот не занял весь кадр.">
+  <meta property="og:image" content="https://romanmoiss-hue.github.io/pc-life-sosny/pc-life-sosny.png">
+  <meta property="og:image:width" content="1232">
+  <meta property="og:image:height" content="706">
+  <meta property="og:image:alt" content="PC Life — Сосны. Рыжий кот у компьютера, за окном закат над озером.">
+  <meta property="og:url" content="https://romanmoiss-hue.github.io/pc-life-sosny/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://romanmoiss-hue.github.io/pc-life-sosny/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="room.png" as="image">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="bubble" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-6 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M8 9h8m-8 4h5"/></symbol>
+  <symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 4.5l9-1.26V11H1zm10.5-1.47L23 1.4V11H11.5zM1 12.5h9v8.24l-9-1.26zm10.5 0H23v10.11L11.5 21z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M5 4.9a1.7 1.7 0 0 1 2.56-1.47l12.1 7.08a1.73 1.73 0 0 1 0 2.98L7.56 20.57A1.7 1.7 0 0 1 5 19.1z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+  <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 1a11.2 11.2 0 0 0-3.54 21.82c.56.1.76-.24.76-.54v-2.1c-3.12.67-3.78-1.32-3.78-1.32-.51-1.29-1.25-1.63-1.25-1.63-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.64 1.23 3.28.94.1-.73.39-1.23.71-1.52-2.49-.28-5.11-1.24-5.11-5.54 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.61 0c2.13-1.45 3.07-1.15 3.07-1.15.62 1.54.23 2.68.12 2.96.72.78 1.15 1.78 1.15 3 0 4.31-2.62 5.25-5.12 5.53.4.35.76 1.03.76 2.08v3.09c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 1Z"/></symbol>
+  <symbol id="youtube" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M23 7a3 3 0 0 0-2.1-2.2C19 4.3 12 4.3 12 4.3s-7 0-8.9.5A3 3 0 0 0 1 7c-.5 2-.5 8 0 10a3 3 0 0 0 2.1 2.2c1.9.5 8.9.5 8.9.5s7 0 8.9-.5A3 3 0 0 0 23 17c.5-2 .5-8 0-10ZM10 8.6v6.8l6-3.4z"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1"/></symbol>
+</svg>
+<a class="skip" href="#main">К игре</a>
+<header class="mast" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="PC Life — Сосны, в начало"><img src="pines.svg" width="60" height="31" alt=""><img src="pc-life.svg" width="104" height="25" alt="PC Life"></a>
+    <nav id="menu" aria-label="Разделы сайта">
+      <a href="#about">Об игре</a>
+      <a href="#gallery">Скриншоты</a>
+      <a href="#help">Как запустить</a>
+    </nav>
+    <div class="contact">
+      <a class="feedback-link" href="#review"><svg aria-hidden="true"><use href="#bubble"/></svg>Оставить отзыв</a>
+      <button class="menu-button" aria-label="Меню" aria-controls="menu" aria-expanded="false" hidden><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="name">
+    <div class="scene">
+      <div class="art">
+        <img src="room.png" alt="Рыжий кот у монитора. За окном дедова дома солнце садится над лесом." fetchpriority="high" width="3840" height="1240">
+        <div class="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="monitor" aria-hidden="true"></div>
+        <button type="button" class="ginger" aria-label="Позвать Рыжего" hidden><span role="status"></span></button>
+      </div>
+    </div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <h1 id="name"><img src="pc-life.svg" alt="PC Life" width="624" height="148"><span class="subtitle"><i></i>Сосны<i></i></span></h1>
+        <p>Вам достался дедов дом в Соснах. Соберите первый ПК, начните стримить и попробуйте удержать рыжего кота подальше от вебки.</p>
+        <div class="hero-actions">
+          <a class="button primary download" href="https://github.com/romanmoiss-hue/pc-life-sosny/releases/download/v0.68.0/PC_life-Demo-Win64.zip" aria-describedby="download-info"><svg aria-hidden="true"><use href="#win"/></svg>Скачать демо</a>
+          <a class="button secondary watch" href="trailer.mp4"><svg aria-hidden="true"><use href="#play"/></svg>Смотреть трейлер</a>
+        </div>
+        <div class="spec" id="download-info">Бесплатно <span>Windows x64</span><span>587 МБ</span><span>v0.68.0</span></div>
+        <button type="button" class="share text-button" hidden><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Скопировать ссылку для ПК</span></button>
+      </div>
+    </div>
+  </section>
+  <section class="gallery wrap" id="gallery" aria-labelledby="frames">
+    <div class="section-top">
+      <h2 id="frames">Скриншоты</h2>
+      <div class="gallery-controls" hidden>
+        <button type="button" class="round" data-direction="-1" aria-label="Предыдущие скриншоты"><svg aria-hidden="true"><use href="#prev"/></svg></button>
+        <button type="button" class="round" data-direction="1" aria-label="Следующие скриншоты"><svg aria-hidden="true"><use href="#next"/></svg></button>
+      </div>
+    </div>
+    <div class="strip" tabindex="0" role="group" aria-label="Кадры из игры">
+      <a class="shot zoom" href="desk.webp" data-title="Дедов дом" aria-label="Увеличить — Дедов дом"><img width="660" height="371" src="desk-sm.webp" alt="Рабочий стол у окна в доме деда"><span class="expand"><svg aria-hidden="true"><use href="#expand"/></svg></span></a>
+      <a class="shot zoom" href="sosny.webp" data-title="Утро в Соснах" aria-label="Увеличить — Утро в Соснах"><img width="660" height="371" src="sosny-sm.webp" alt="Дорога мимо сельского магазина"><span class="expand"><svg aria-hidden="true"><use href="#expand"/></svg></span></a>
+      <a class="shot zoom" href="ginger.webp" data-title="Рыжий в эфире" aria-label="Увеличить — Рыжий в эфире"><img width="660" height="371" src="ginger-sm.webp" alt="Рыжий кот заглядывает прямо в веб-камеру"><span class="expand"><svg aria-hidden="true"><use href="#expand"/></svg></span></a>
+      <a class="shot zoom" href="pier.webp" data-title="У озера" aria-label="Увеличить — У озера"><img width="660" height="371" src="pier-sm.webp" alt="Причал и лодка на озере"><span class="expand"><svg aria-hidden="true"><use href="#expand"/></svg></span></a>
+      <a class="shot zoom" href="build.webp" data-title="Первый ПК" aria-label="Увеличить — Первый ПК"><img width="660" height="371" src="build-sm.webp" alt="Корпус компьютера и детали на верстаке" loading="lazy"><span class="expand"><svg aria-hidden="true"><use href="#expand"/></svg></span></a>
+      <a class="shot zoom" href="stream.webp" data-title="Стрим" aria-label="Увеличить — Стрим"><img width="660" height="371" src="stream-sm.webp" alt="Трансляция игры с чатом и веб-камерой" loading="lazy"><span class="expand"><svg aria-hidden="true"><use href="#expand"/></svg></span></a>
+      <a class="shot zoom" href="negative.webp" data-title="Дедова плёнка" aria-label="Увеличить — Дедова плёнка"><img width="660" height="371" src="negative-sm.webp" alt="Проявленный снимок у колодца" loading="lazy"><span class="expand"><svg aria-hidden="true"><use href="#expand"/></svg></span></a>
+      <a class="shot zoom" href="mall.webp" data-title="Торговый центр" aria-label="Увеличить — Торговый центр"><img width="660" height="371" src="mall-sm.webp" alt="Площадь у входа в торговый центр" loading="lazy"><span class="expand"><svg aria-hidden="true"><use href="#expand"/></svg></span></a>
+      <a class="shot zoom" href="parking.webp" data-title="Поездка в город" aria-label="Увеличить — Поездка в город"><img width="660" height="371" src="parking-sm.webp" alt="Автобус и машины на городской улице" loading="lazy"><span class="expand"><svg aria-hidden="true"><use href="#expand"/></svg></span></a>
+    </div>
+    <div class="progress" aria-hidden="true"><span></span></div>
+  </section>
+  <section class="wrap story" id="about" aria-labelledby="story-title">
+    <div class="story-copy">
+      <div class="eyebrow"><img src="pines.svg" width="47" height="24" alt="">Об игре</div>
+      <h2 id="story-title">Один день в Соснах</h2>
+      <p>Симулятор жизни от первого лица. У соседа Семёна в сарае нашлась коробка с деталями. Хватит ли их на первый компьютер?</p>
+      <div class="timeline">
+        <details open data-image="build">
+          <summary><time>09:00</time>Собрать компьютер</summary>
+          <p>Проверьте совместимость деталей, закрепите платы, подключите провода. Удалось запустить систему? Пора взять первый заказ на фрилансе.</p>
+        </details>
+        <details data-image="mall">
+          <summary><time>13:30</time>Съездить в город</summary>
+          <p>Автобус довезёт вас до города за $30. На барахолке каждый день всего пять предложений. Удачная покупка может окупить дорогу туда и обратно.</p>
+        </details>
+        <details data-image="pier">
+          <summary><time>17:00</time>Удрать на рыбалку</summary>
+          <p>Возьмите удочку и загляните на причал. Или проявите старую дедову плёнку и попробуйте узнать места на фотографиях.</p>
+        </details>
+        <details data-image="ginger">
+          <summary><time>21:00</time>Выйти в эфир</summary>
+          <p>Настройте трансляцию и следите за чатом. Зрители заметят и случайно открытое окно, и рыжего гостя перед камерой. Главное — вовремя лечь спать.</p>
+        </details>
+      </div>
+    </div>
+    <a class="story-image zoom" href="build.webp" aria-label="Открыть снимок сборки крупно">
+      <img src="build.webp" alt="Сборка компьютера на верстаке" width="1600" height="900" loading="lazy">
+      <span class="expand"><svg aria-hidden="true"><use href="#expand"/></svg></span>
+    </a>
+  </section>
+  <section id="help" class="help">
+    <div class="wrap split">
+      <div class="help-intro">
+        <h2>Как запустить</h2>
+        <p>Windows x64 с поддержкой DirectX 12. Для игры нужны клавиатура и мышь.</p>
+        <a class="text-link" href="https://github.com/romanmoiss-hue/pc-life-sosny/releases/tag/v0.68.0" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#git"/></svg>Страница демо на GitHub</a>
+      </div>
+      <div class="faq">
+        <details id="setup" open><summary>Что делать после скачивания?</summary>
+          <ol>
+            <li>Распакуйте весь ZIP в отдельную папку. После распаковки игра занимает около 741 МБ.</li>
+            <li>Откройте <code>PC_life-Demo</code> и запустите <code>PC_life.exe</code> рядом с памяткой «Как играть».</li>
+            <li>Выберите «Новая игра». Для взаимодействия нажмите <kbd>E</kbd>, для карты — <kbd>M</kbd>, для заданий — <kbd>J</kbd>.</li>
+          </ol>
+        </details>
+        <details><summary>Что входит в демоверсию?</summary><p>Весь мир и все механики версии 0.68.0. Это бесплатная одиночная игра на русском языке без ограничения по времени. Игра в разработке, возможны ошибки.</p></details>
+        <details><summary>Как продолжить игру позже?</summary><p>Сохранитесь перед выходом. При следующем запуске выберите «Продолжить». Для резервной копии закройте игру и скопируйте папку <code>%LOCALAPPDATA%\PC_life\Saved\SaveGames</code>.</p></details>
+        <details><summary>Можно ли отключить пугающие сцены?</summary><p>Да. От сильного недосыпа или голода в игре возможны тревожные образы и резкие звуки. Чтобы их отключить, снимите галочку «Пугающие видения» в настройках.</p></details>
+        <details><summary>Игра не запускается. Что проверить?</summary><p>Убедитесь, что вы извлекли все файлы из архива. При ошибках VCRUNTIME140 или MSVCP140 установите <a href="https://learn.microsoft.com/ru-ru/cpp/windows/latest-supported-vc-redist" target="_blank" rel="noopener noreferrer">Microsoft Visual C++ для x64</a>. Если проблема осталась, <a href="#review" data-bug>сообщите об ошибке</a>.</p></details>
+        <details><summary>Как проверить архив?</summary><p>Сравните контрольную сумму скачанного ZIP с SHA-256 версии 0.68.0.</p><code class="hash">e3eebd5efee00187f84affce33f896d72d8b57d933a26fa00f524f3c33f01721</code></details>
+      </div>
+    </div>
+  </section>
+  <section id="review" class="wrap split review" aria-labelledby="review-title">
+    <div>
+      <h2 id="review-title">Как вам Сосны?</h2>
+      <p>Это моя первая игра. Что запомнилось за первый день в деревне? Расскажите, где было интересно, а где хотелось всё бросить.</p>
+      <a href="https://github.com/romanmoiss-hue/pc-life-sosny/issues" class="text-link" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#bubble"/></svg>Читать отзывы на GitHub</a>
+    </div>
+    <form method="get" action="https://github.com/romanmoiss-hue/pc-life-sosny/issues/new" target="_blank" rel="noopener noreferrer" id="review-form" hidden>
+      <fieldset class="type-picker"><legend class="sr">Что хотите отправить?</legend>
+        <label><input type="radio" name="type" value="review" checked><span>Отзыв</span></label>
+        <label><input type="radio" name="type" value="bug"><span>Ошибка</span></label>
+        <label><input type="radio" name="type" value="idea"><span>Идея</span></label>
+      </fieldset>
+      <div class="form-line"><label for="message" id="message-label">Впечатления от игры</label><span id="counter">0 / 500</span></div>
+      <textarea id="message" maxlength="500" rows="5" autocomplete="off" placeholder="На что вы потратили первый день в игре?" required aria-describedby="privacy counter"></textarea>
+      <p id="privacy">Отзыв будет публичным. Не пишите личные данные. На GitHub войдите в аккаунт, проверьте текст и подтвердите публикацию.</p>
+      <div class="submit-row">
+        <button class="button send" type="submit"><svg aria-hidden="true"><use href="#git"/></svg>Продолжить на GitHub</button>
+        <button type="button" id="copy-review" class="text-button"><svg aria-hidden="true"><use href="#copy"/></svg>Скопировать текст</button>
+      </div>
+      <p class="sent" role="status" id="status"></p>
+    </form>
+    <noscript><a class="button primary" href="https://github.com/romanmoiss-hue/pc-life-sosny/issues/new" rel="noopener noreferrer" target="_blank">Написать на GitHub</a></noscript>
+  </section>
+</main>
+<footer>
+  <div class="wrap footer-inner">
+    <a class="brand" href="#top" aria-label="В начало страницы"><img src="pines.svg" alt="" width="58" height="30"><img src="pc-life.svg" alt="PC Life" width="95" height="23"></a>
+    <span>Сосны · Демо 0.68.0</span>
+    <a href="https://www.youtube.com/@Riota03" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#youtube"/></svg>YouTube</a>
+    <a href="https://github.com/romanmoiss-hue/pc-life-sosny" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#git"/></svg>GitHub</a>
+  </div>
+</footer>
+<dialog id="media" aria-label="Материалы игры">
+  <div class="viewer">
+    <button class="close round" type="button" aria-label="Закрыть"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <div id="still">
+      <img id="photo" width="1600" height="900" alt="">
+      <div class="viewer-bottom">
+        <button type="button" class="round" aria-label="Предыдущий кадр" data-step="-1"><svg aria-hidden="true"><use href="#prev"/></svg></button>
+        <p id="caption" aria-live="polite"></p>
+        <button type="button" class="round" aria-label="Следующий кадр" data-step="1"><svg aria-hidden="true"><use href="#next"/></svg></button>
+      </div>
+    </div>
+    <div id="film" hidden><video preload="none" poster="trailer.webp" controls playsinline aria-label="Трейлер PC Life — Сосны"></video>
+      <p><a href="trailer.mp4">Открыть трейлер отдельно</a> · 0:57</p>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>

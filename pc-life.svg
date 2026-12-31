@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -3 624 148">
+<title>PC Life</title>
+<defs><path id="pc" fill-rule="evenodd" d="M0 0H82L103 21V74L82 95H37V128H0ZM37 30V65H65L68 62V33L65 30ZM137 0H195L216 21V51H181V34L177 30H156L152 34V94L156 98H177L181 94V77H216V107L195 128H137L115 106V22Z"/>
+<path id="life" d="M256 0h37v95h51v33h-88zM356 0h37v128h-37zM409 0h95v31h-58v22h46v29h-46v46h-37zM516 0h98v30h-61v18h46v29h-46v21h63v30H516z"/></defs>
+<g fill="#071624" stroke="#071624" stroke-width="7" stroke-linejoin="round" transform="translate(0 12)"><use href="#pc"/><use href="#life"/></g>
+<use href="#pc" y="6" fill="#c18d54"/><use href="#life" y="6" fill="#1d8a82"/><use href="#pc" fill="#fff3d9"/><use href="#life" fill="#86f0ce"/>
+</svg>

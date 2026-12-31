@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 174 89">
+<defs><path id="fir" d="M-4-10h8v29h-8zM0-57l20 24-7 3L0-44l-13 14-7-3zM0-42l26 24-7 4L0-29l-19 15-7-4zM0-27L32-3 25 1 0-14-25 1-32-3z" fill="#7ce7c7" stroke="#102737" stroke-width="2.1" stroke-linejoin="round" paint-order="stroke"/></defs>
+<circle cx="87" cy="31" r="29" fill="#ffb962"/>
+<g transform="translate(87 63)"><use href="#fir" transform="translate(-56 4) scale(.8)"/><use href="#fir" transform="translate(56 4) scale(.8)"/><use href="#fir"/></g>
+<rect x="1" y="81" width="172" height="5" rx="2.5" fill="#7ce7c7"/></svg>
